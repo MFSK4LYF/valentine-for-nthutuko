@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nthutuko 💘 Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    #penguin {
+      font-size: 80px;
+      transition: all 0.3s ease;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+    }
+
+    #noBtn {
+      background: #f44336;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #mxm {
+      font-size: 60px;
+      color: #333;
+    }
+
+    .celebrate {
+      font-size: 40px;
+      animation: pop 0.5s infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>Nthutuko 💕</h1>
+  <p>Will you be my Valentine?</p>
+
+  <div id="penguin">🐧</div>
+
+  <div>
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn" onclick="noClicked()">No 💔</button>
+  </div>
+</div>
+
+<div class="container hidden" id="mxmScreen">
+  <div id="mxm">😤 Mxm</div>
+  <p>This penguin is deeply disappointed.</p>
+</div>
+
+<div class="container hidden" id="yesScreen">
+  <h1 class="celebrate">🎉 SHE SAID YES 🎉</h1>
+  <div style="font-size:100px;">🐧😁💖</div>
+  <p>Best Valentine ever.</p>
+</div>
+
+<script>
+  let noCount = 0;
+  let yesScale = 1;
+  let penguinSize = 80;
+
+  function noClicked() {
+    noCount++;
+    yesScale += 0.3;
+    penguinSize -= 10;
+
+    document.getElementById("yesBtn").style.transform = `scale(${yesScale})`;
+    document.getElementById("penguin").style.fontSize = penguinSize + "px";
+    document.getElementById("penguin").textContent = "🐧😢";
+
+    if (noCount >= 5) {
+      document.getElementById("main").classList.add("hidden");
+      document.getElementById("mxmScreen").classList.remove("hidden");
+    }
+  }
+
+  function yesClicked() {
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("yesScreen").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
